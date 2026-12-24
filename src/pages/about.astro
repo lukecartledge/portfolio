@@ -83,96 +83,84 @@ const icons: Record<string, string> = {
   preloadWeights={['light']}
 >
   {/* Hero — full-width portrait with text overlay */}
-  {
-    portraitSrc && portraitDims && (
-      <section class="about-hero">
-        <div class="about-hero-image">
-          <img
-            src={portraitSrc}
-            srcset={portraitSrcset}
-            sizes="100vw"
-            alt={`${config.title} — portrait`}
-            width={portraitDims.width}
-            height={portraitDims.height}
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-            style={
-              portraitBlur
-                ? `background-image: url(${portraitBlur}); background-size: cover;`
-                : undefined
-            }
-          />
-        </div>
-        <div class="about-hero-overlay">
-          <h1 class="about-hero-name">{config.title}</h1>
-          {config.tagline && <p class="about-hero-tagline">{config.tagline}</p>}
-          {location && <p class="about-hero-location">{location}</p>}
-        </div>
-      </section>
-    )
-  }
+  {portraitSrc && portraitDims && (
+    <section class="about-hero">
+      <div class="about-hero-image">
+        <img
+          src={portraitSrc}
+          srcset={portraitSrcset}
+          sizes="100vw"
+          alt={`${config.title} — portrait`}
+          width={portraitDims.width}
+          height={portraitDims.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          style={
+            portraitBlur
+              ? `background-image: url(${portraitBlur}); background-size: cover;`
+              : undefined
+          }
+        />
+      </div>
+      <div class="about-hero-overlay">
+        <h1 class="about-hero-name">{config.title}</h1>
+        {config.tagline && <p class="about-hero-tagline">{config.tagline}</p>}
+        {location && <p class="about-hero-location">{location}</p>}
+      </div>
+    </section>
+  )}
 
   {/* Fallback heading when no portrait */}
-  {
-    !portraitSrc && (
-      <section class="about-heading container">
-        <h1 class="about-name">{config.title}</h1>
-        {config.tagline && <p class="about-tagline-fallback">{config.tagline}</p>}
-      </section>
-    )
-  }
+  {!portraitSrc && (
+    <section class="about-heading container">
+      <h1 class="about-name">{config.title}</h1>
+      {config.tagline && <p class="about-tagline-fallback">{config.tagline}</p>}
+    </section>
+  )}
 
   {/* Bio */}
-  {
-    bioHtml && (
-      <section class="about-section container">
-        <div class="prose" set:html={bioHtml} />
-      </section>
-    )
-  }
+  {bioHtml && (
+    <section class="about-section container">
+      <div class="prose" set:html={bioHtml} />
+    </section>
+  )}
 
   {/* Photography Journey */}
-  {
-    journeyHtml && (
-      <section class="about-section container">
-        <h2 class="section-heading">The Journey</h2>
-        <div class="prose" set:html={journeyHtml} />
-      </section>
-    )
-  }
+  {journeyHtml && (
+    <section class="about-section container">
+      <h2 class="section-heading">The Journey</h2>
+      <div class="prose" set:html={journeyHtml} />
+    </section>
+  )}
 
   {/* Equipment */}
-  {
-    equipmentHtml && (
-      <section class="about-section container">
-        <h2 class="section-heading">Equipment</h2>
-        <div class="prose equipment-list" set:html={equipmentHtml} />
-      </section>
-    )
-  }
+  {equipmentHtml && (
+    <section class="about-section container">
+      <h2 class="section-heading">Equipment</h2>
+      <div class="prose equipment-list" set:html={equipmentHtml} />
+    </section>
+  )}
 
   {/* Social / Connect */}
-  {
-    socialLinks.length > 0 && (
-      <section class="about-connect container">
-        <h2 class="section-heading">Connect</h2>
-        <div class="social-links">
-          {socialLinks.map((link) => (
-            <a
-              href={link.url}
-              class="social-link"
-              target={link.platform !== 'email' ? '_blank' : undefined}
-              rel={link.platform !== 'email' ? 'noopener noreferrer' : undefined}
-            >
-              <span class="social-link-icon" set:html={icons[link.platform]} />
-              <span class="social-link-label">{link.label}</span>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
+  {socialLinks.length > 0 && (
+    <section class="about-connect container">
+      <h2 class="section-heading">Connect</h2>
+      <div class="social-links">
+        {socialLinks.map((link) => (
+          <a
+            href={link.url}
+            class="social-link"
+            target={link.platform !== 'email' ? '_blank' : undefined}
+            rel={link.platform !== 'email' ? 'noopener noreferrer' : undefined}
+          >
+            <span class="social-link-icon" set:html={icons[link.platform]} />
+            <span class="social-link-label">{link.label}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 </Page>
 
 <style>

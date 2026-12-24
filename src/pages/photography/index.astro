@@ -56,23 +56,21 @@ const schema = collectionPageSchema({
     <Breadcrumb items={breadcrumb} />
     <h1 class="visually-hidden">Photography</h1>
 
-    {
-      prepared.length === 0 ? (
-        <p class="empty-message">No collections yet.</p>
-      ) : (
-        <div class="collections-grid">
-          {prepared.map((item, index) => (
-            <CollectionCard
-              title={item.title}
-              slug={item.slug}
-              coverImage={item.coverImage}
-              description={item.description}
-              loading={index < 2 ? 'eager' : 'lazy'}
-            />
-          ))}
-        </div>
-      )
-    }
+    {prepared.length === 0 ? (
+      <p class="empty-message">No collections yet.</p>
+    ) : (
+      <div class="collections-grid">
+        {prepared.map((item, index) => (
+          <CollectionCard
+            title={item.title}
+            slug={item.slug}
+            coverImage={item.coverImage}
+            description={item.description}
+            loading={index < 2 ? 'eager' : 'lazy'}
+          />
+        ))}
+      </div>
+    )}
   </section>
 </Page>
 

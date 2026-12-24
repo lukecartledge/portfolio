@@ -27,29 +27,27 @@ const navLinks = [
 
 <header class="header" transition:persist>
   <div class="header-inner container">
-    <a href="/" class="site-name">Luke Cartledge</a>
+    <a href="/" class="site-name">
+      Luke Cartledge
+    </a>
 
     <nav class="nav-desktop" aria-label="Main navigation">
-      {
-        navLinks.map((link) => (
-          <a href={link.href} class="nav-link">
-            {link.label}
-          </a>
-        ))
-      }
-      {
-        socialLinks.map((link) => (
-          <a
-            href={link.url}
-            class="social-icon"
-            aria-label={link.label}
-            target={link.platform !== 'email' ? '_blank' : undefined}
-            rel={link.platform !== 'email' ? 'noopener noreferrer' : undefined}
-          >
-            <Fragment set:html={icons[link.platform]} />
-          </a>
-        ))
-      }
+      {navLinks.map((link) => (
+        <a href={link.href} class="nav-link">
+          {link.label}
+        </a>
+      ))}
+      {socialLinks.map((link) => (
+        <a
+          href={link.url}
+          class="social-icon"
+          aria-label={link.label}
+          target={link.platform !== 'email' ? '_blank' : undefined}
+          rel={link.platform !== 'email' ? 'noopener noreferrer' : undefined}
+        >
+          <Fragment set:html={icons[link.platform]} />
+        </a>
+      ))}
       <ThemeToggle />
     </nav>
 
@@ -108,28 +106,24 @@ const navLinks = [
       </svg>
     </button>
     <div class="mobile-nav-links">
-      {
-        navLinks.map((link) => (
-          <a href={link.href} class="mobile-nav-link">
-            {link.label}
-          </a>
-        ))
-      }
+      {navLinks.map((link) => (
+        <a href={link.href} class="mobile-nav-link">
+          {link.label}
+        </a>
+      ))}
     </div>
     <div class="mobile-nav-social">
-      {
-        socialLinks.map((link) => (
-          <a
-            href={link.url}
-            class="social-icon"
-            aria-label={link.label}
-            target={link.platform !== 'email' ? '_blank' : undefined}
-            rel={link.platform !== 'email' ? 'noopener noreferrer' : undefined}
-          >
-            <Fragment set:html={icons[link.platform]} />
-          </a>
-        ))
-      }
+      {socialLinks.map((link) => (
+        <a
+          href={link.url}
+          class="social-icon"
+          aria-label={link.label}
+          target={link.platform !== 'email' ? '_blank' : undefined}
+          rel={link.platform !== 'email' ? 'noopener noreferrer' : undefined}
+        >
+          <Fragment set:html={icons[link.platform]} />
+        </a>
+      ))}
     </div>
     <div class="mobile-nav-theme">
       <ThemeToggle />
