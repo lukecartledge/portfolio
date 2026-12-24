@@ -68,8 +68,6 @@ const resolvedOgImage = ogImage ?? new URL('/og-default.jpg', Astro.site).toStri
   type="font/woff2"
   crossorigin
 />
-{
-  preloadFontFiles(preloadWeights).map((href) => (
-    <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
-  ))
-}
+{preloadFontFiles(preloadWeights).map((href) => (
+  <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+))}

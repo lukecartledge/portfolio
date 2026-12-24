@@ -84,7 +84,9 @@ const schema = websiteSchema(seo?.title ?? String(config.title), siteUrl, String
   <section class="gallery container">
     {photos.length > 0 && <PhotoGrid photos={photos} />}
     <div class="gallery-cta">
-      <a href="/photography" class="cta-link">Browse collections &rarr;</a>
+      <a href="/photography" class="cta-link">
+        Browse collections &rarr;
+      </a>
     </div>
   </section>
   <PhotoLightbox photos={photos} slot="overlay" />

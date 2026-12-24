@@ -16,18 +16,16 @@ const { photos } = Astro.props
 ---
 
 <div class="gallery-grid">
-  {
-    photos.map((photo, index) => (
-      <div class="gallery-grid-item">
-        <PhotoCard
-          image={photo.image}
-          title={photo.title}
-          loading={index < 3 ? 'eager' : 'lazy'}
-          fetchpriority={index === 0 ? 'high' : undefined}
-        />
-      </div>
-    ))
-  }
+  {photos.map((photo, index) => (
+    <div class="gallery-grid-item">
+      <PhotoCard
+        image={photo.image}
+        title={photo.title}
+        loading={index < 3 ? 'eager' : 'lazy'}
+        fetchpriority={index === 0 ? 'high' : undefined}
+      />
+    </div>
+  ))}
 </div>
 
 <script is:inline>
