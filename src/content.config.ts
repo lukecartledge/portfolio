@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content'
 import type { Loader } from 'astro/loaders'
 import { contentfulClient } from '@/lib/contentful'
+import { limitLinkedEntries } from '@/lib/links'
 
 type ContentfulEntry = {
   sys: { id: string }
@@ -25,7 +26,7 @@ function contentfulLoader<TData extends Record<string, unknown> = Record<string,
         const transformedEntry = transform ? transform(entry) : (entry.fields as TData)
         const data = await parseData({
           id: entry.sys.id,
-          data: transformedEntry,
+          data: limitLinkedEntries(transformedEntry),
         })
 
         store.set({ id: entry.sys.id, data })
